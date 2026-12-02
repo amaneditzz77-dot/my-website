@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACCESS CONTROL</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>AMAN ER GAME</title>
 
 <style>
 * {
@@ -16,229 +14,286 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    font-family: 'Inter', sans-serif;
-    color: white;
-
+    font-family: Arial, sans-serif;
     background:
-    linear-gradient(rgba(3,5,12,.65),rgba(3,5,12,.88)),
-    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjy8vHPdMV19S1iVgINetEn6n5Uo0Ts3i9MhjdiRpQMA&s=10") center/cover no-repeat fixed;
+    linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.9)),
+    url("ashim.jpeg")
+    center/cover fixed;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: clamp(25px,6vw,42px);
+    color: #ff3838;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px red;
+}
+
+header p {
+    color: #bbb;
+    margin-top: 10px;
 }
 
 .container {
-    width: 100%;
-    max-width: 460px;
-    padding: 42px 35px;
-    text-align: center;
-
-    background: rgba(12,16,27,.83);
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 22px;
-
-    backdrop-filter: blur(18px);
-
-    box-shadow:
-    0 20px 70px rgba(0,0,0,.6),
-    0 0 35px rgba(0,170,255,.12);
-
-    animation: appear .8s ease;
-}
-
-.logo {
-    width: 75px;
-    height: 75px;
+    max-width: 950px;
     margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 34px;
-    border-radius: 20px;
-
-    background: linear-gradient(135deg,#087cff,#00d4ff);
-    box-shadow: 0 0 30px rgba(0,170,255,.5);
+    padding: 15px;
 }
 
-h1 {
-    margin-top: 25px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(23px,5vw,30px);
-    letter-spacing: 2px;
+.panel {
+    background: rgba(10,10,10,.94);
+    border: 1px solid #702323;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 25px rgba(255,0,0,.12);
 }
 
-.subtitle {
-    color: #9ba9bd;
-    font-size: 13px;
-    margin-top: 12px;
-    line-height: 1.7;
-}
-
-.label {
-    display: block;
-    text-align: left;
-    margin: 30px 0 10px;
-    font-size: 12px;
-    color: #c7d7ed;
-    letter-spacing: 1px;
-    font-weight: bold;
-}
-
-.password-box {
-    position: relative;
+h2 {
+    color: #ff4545;
+    margin-bottom: 18px;
 }
 
 input {
     width: 100%;
-    padding: 17px 55px 17px 17px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(120,180,255,.35);
-    border-radius: 11px;
+    padding: 14px;
+    background: #171717;
+    border: 1px solid #8b2929;
+    border-radius: 7px;
     color: white;
-    font-size: 15px;
-    outline: none;
-    transition: .3s;
+    font-size: 16px;
+    margin-bottom: 15px;
 }
 
-input:focus {
-    border-color: #00bfff;
-    box-shadow: 0 0 18px rgba(0,191,255,.2);
-}
-
-input::placeholder {
-    color: #66758c;
-}
-
-.toggle {
-    position: absolute;
-    right: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    color: #8faac8;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.verify-btn {
-    width: 100%;
-    margin-top: 20px;
-    padding: 17px;
+button {
+    padding: 13px 22px;
+    background: #d92323;
     border: none;
-    border-radius: 11px;
-
-    background: linear-gradient(100deg,#087cff,#00c8ff);
     color: white;
-
-    font-family: 'Orbitron', sans-serif;
+    border-radius: 7px;
     font-weight: bold;
-    font-size: 13px;
-    letter-spacing: 1px;
-
     cursor: pointer;
-    transition: .3s;
-
-    box-shadow: 0 8px 25px rgba(0,140,255,.25);
+    transition: .2s;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.verify-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 35px rgba(0,170,255,.5);
+button:hover {
+    background: #ff4141;
+    box-shadow: 0 0 15px red;
 }
 
-.verify-btn:active {
-    transform: scale(.97);
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: center;
 }
 
-#message {
-    min-height: 25px;
-    margin-top: 20px;
-    font-size: 13px;
+.stat {
+    background: #202020;
+    padding: 12px 5px;
+    border-radius: 7px;
+}
+
+.stat span {
+    color: #ff4949;
     font-weight: bold;
 }
 
-.success {
-    color: #00ffad;
-    animation: pop .4s ease;
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #111;
+    border: 2px solid #8c2929;
+    border-radius: 8px;
+    touch-action: none;
 }
 
-.error {
-    color: #ff4d6d;
-    animation: shake .4s ease;
+.controls {
+    color: #ccc;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.8;
 }
 
-.loader {
+.mobileControls {
     display: none;
-    width: 25px;
-    height: 25px;
-    border: 3px solid #555;
-    border-top-color: #00c8ff;
-    border-radius: 50%;
-    margin: 15px auto 0;
-    animation: spin .7s linear infinite;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
 }
 
-.footer {
-    margin-top: 35px;
-    color: #59677c;
-    font-size: 10px;
-    letter-spacing: 2px;
+.controlBtn {
+    width: 30%;
+    min-height: 65px;
+    font-size: 22px;
+    background: #282828;
+    border: 2px solid #a52b2b;
+    border-radius: 12px;
 }
 
-@keyframes appear {
+.attackBtn {
+    background: #a81717;
+    flex: 1.2;
+}
+
+#gameMessage {
+    color: #ff4949;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.winner {
+    color: gold;
+    font-size: 23px;
+    text-shadow: 0 0 15px orange;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+th,td {
+    padding: 13px 5px;
+    border-bottom: 1px solid #333;
+    overflow-wrap: anywhere;
+}
+
+th {
+    color: #ff5151;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* CUSTOM ZOMBIE POPUP */
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 350px;
+    padding: 30px 22px;
+    text-align: center;
+    background: linear-gradient(145deg,#190707,#080808);
+    border: 2px solid #ff3030;
+    border-radius: 18px;
+    box-shadow:
+        0 0 20px rgba(255,20,20,.7),
+        0 0 50px rgba(255,0,0,.25),
+        inset 0 0 20px rgba(100,0,0,.3);
+    animation: popupEnter .35s ease;
+}
+
+.popup-icon {
+    font-size: 58px;
+    color: #ff3030;
+    text-shadow: 0 0 20px red;
+    animation: iconPulse 1s infinite alternate;
+}
+
+.popup-box h2 {
+    color: #ff3030;
+    letter-spacing: 3px;
+    margin: 12px 0;
+    text-shadow: 0 0 12px red;
+}
+
+.popup-box p {
+    color: white;
+    font-size: 16px;
+    margin: 15px 0 25px;
+    line-height: 1.6;
+}
+
+.popup-box button {
+    background: linear-gradient(90deg,#ff2020,#990000);
+    color: white;
+    border: 1px solid #ff5555;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,0,0,.6);
+    transition: .3s;
+}
+
+.popup-box button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px red;
+}
+
+@keyframes popupEnter {
     from {
         opacity: 0;
-        transform: translateY(30px) scale(.95);
+        transform: scale(.7) translateY(30px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: scale(1) translateY(0);
     }
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
+@keyframes iconPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
 }
 
-@keyframes pop {
-    50% { transform: scale(1.1); }
-}
-
-@keyframes shake {
-    25% { transform: translateX(-5px); }
-    50% { transform: translateX(5px); }
-    75% { transform: translateX(-5px); }
-}
-
-@media(max-width:480px) {
-    body {
-        padding: 15px;
-        background-attachment: scroll;
-    }
-
+@media(max-width:600px) {
     .container {
-        padding: 32px 22px;
-        border-radius: 18px;
+        padding: 10px;
     }
 
-    .logo {
-        width: 65px;
-        height: 65px;
+    .panel {
+        padding: 15px;
     }
 
-    h1 {
-        font-size: 23px;
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+        font-size: 13px;
     }
 
-    input {
-        padding: 15px 50px 15px 13px;
+    .mobileControls {
+        display: flex;
     }
 
-    .verify-btn {
-        padding: 16px;
+    .controls {
+        font-size: 13px;
+    }
+
+    th,td {
+        padding: 11px 3px;
+        font-size: 12px;
     }
 }
 </style>
@@ -246,122 +301,574 @@ input::placeholder {
 
 <body>
 
+<header>
+    <h1>LENGRA ZOMBIE DER THEKE BECHE KOTO NUMBER E ACHO DEKHO</h1>
+    <p>THE LAST BOKACHOLA STANDING</p>
+</header>
+
 <div class="container">
 
-    <div class="logo">🔒🔑</div>
-
-    <h1>TALA CHECKER</h1>
-
-    <p class="subtitle">
-        AMAN ER GORIB BONDHURA ONLY 🗿<br>
-        AMAN JEII PASS TA BOLECHE SETAII DE NOII TOH CASE HOYE JBE 💀
-    </p>
-
-    <label class="label" for="password">PASSWORD </label>
-
-    <div class="password-box">
+    <div class="panel" id="startPanel">
+        <h2>ENTER THE MARPIT ER MATH</h2>
 
         <input
-            type="password"
-            id="password"
-            placeholder="PASS TA BOLO SONA"
-            autocomplete="current-password"
+            type="text"
+            id="playerName"
+            placeholder="Enter your player name..."
+            maxlength="20"
         >
 
-        <span class="toggle" onclick="togglePassword()" id="toggle">
-            SHOW
-        </span>
+        <button onclick="startGame()">START SURVIVAL</button>
+
+        <p style="color:#aaa;margin-top:18px;line-height:2">
+            Difficulty: HARD 🔥<br>
+            Challenge: SURVIVE FOR 30 SECONDS<br>
+            Reward: BOKACHOLA TUMI JITE GECHO
+        </p>
+    </div>
+
+    <div class="panel" id="gameArea" style="display:none">
+
+        <div class="stats">
+            <div class="stat">PLAYER<br><span id="displayName">---</span></div>
+            <div class="stat">SCORE<br><span id="score">0</span></div>
+            <div class="stat">HEALTH<br><span id="health">100</span>%</div>
+            <div class="stat">TIME LEFT<br><span id="time">30</span>s</div>
+        </div>
+
+        <canvas id="game" width="850" height="430"></canvas>
+
+        <div class="controls">
+            <b>KEYBOARD CONTROLS</b><br>
+            A / D or ← / → : MOVE<br>
+            SPACE : ATTACK
+        </div>
+
+        <div class="mobileControls">
+            <button class="controlBtn" id="leftBtn">◀</button>
+            <button class="controlBtn attackBtn" id="attackBtn">⚔ ATTACK</button>
+            <button class="controlBtn" id="rightBtn">▶</button>
+        </div>
+
+        <div id="gameMessage"></div>
+
+        <button onclick="restartGame()" style="margin-top:15px">
+            PLAY AGAIN
+        </button>
 
     </div>
 
-    <button class="verify-btn" id="verifyBtn" onclick="checkPassword()">
-        VERIFY ACCESS →
-    </button>
+    <div class="panel">
+        <h2>🏆 BECHE THAKAR SES ASA</h2>
 
-    <div class="loader" id="loader"></div>
-
-    <p id="message" aria-live="polite"></p>
-
-    <div class="footer">
-        SECURE ACCESS SYSTEM • 2026
+        <table>
+            <thead>
+                <tr>
+                    <th>OBOSTHAN</th>
+                    <th>KHELOYAR</th>
+                    <th>SCORE</th>
+                    <th>UPADHI</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard"></tbody>
+        </table>
     </div>
 
 </div>
 
+<footer>
+    BECHE THAKTE PARLE BACH
+</footer>
+
+<!-- CUSTOM POPUP HTML -->
+
+<div id="customPopup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-icon">☠</div>
+        <h2 id="popupTitle">ACCESS DENIED</h2>
+        <p id="popupMessage">KALO ARE NOT ALLOWED 💀</p>
+        <button onclick="closePopup()">UNDERSTOOD</button>
+    </div>
+</div>
+
 <script>
 
-// ===============================
-// CHANGE YOUR SETTINGS HERE
-// ===============================
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-const CORRECT_PASSWORD = "6767";
+let player;
+let zombies = [];
 
-const CORRECT_WEBSITE = "game.html";
+let score = 0;
+let health = 100;
+let seconds = 30;
+let running = false;
 
-const WRONG_WEBSITE = "https://www.desiboobs.club/";
+let animation;
+let spawnTimer;
+let clockTimer;
+let damageCooldown = 0;
+let playerName = "";
 
-// ===============================
+const keys = {};
 
-function togglePassword() {
+/* CUSTOM POPUP FUNCTIONS */
 
-    const password = document.getElementById("password");
-    const toggle = document.getElementById("toggle");
-
-    if (password.type === "password") {
-        password.type = "text";
-        toggle.textContent = "HIDE";
-    } else {
-        password.type = "password";
-        toggle.textContent = "SHOW";
-    }
+function showPopup(message,title = "ACCESS DENIED") {
+    document.getElementById("popupMessage").textContent = message;
+    document.getElementById("popupTitle").textContent = title;
+    document.getElementById("customPopup").style.display = "flex";
 }
 
-function checkPassword() {
+function closePopup() {
+    document.getElementById("customPopup").style.display = "none";
+}
 
-    const enteredPassword =
-        document.getElementById("password").value;
+function startGame() {
 
-    const message = document.getElementById("message");
-    const loader = document.getElementById("loader");
-    const button = document.getElementById("verifyBtn");
+    playerName = document.getElementById("playerName").value.trim();
 
-    if (enteredPassword === "") {
-        message.textContent = "⚠ PLEASE ENTER YOUR PASSWORD";
-        message.className = "error";
+    if (!playerName) {
+        showPopup("PLEASE ENTER YOUR PLAYER NAME!", "WARNING");
         return;
     }
 
-    button.disabled = true;
-    loader.style.display = "block";
+    // BLOCK SUBHRA IN ALL CAPITALIZATION FORMATS
+    if (playerName.toLowerCase() === "subhra") {
 
-    if (enteredPassword === CORRECT_PASSWORD) {
+        showPopup("KALO ARE NOT ALLOWED 💀", "ACCESS DENIED");
 
-        message.textContent = "✓ ACCESS GRANTED";
-        message.className = "success";
+        document.getElementById("playerName").value = "";
 
-        setTimeout(() => {
-            window.location.href = CORRECT_WEBSITE;
-        }, 1200);
+        return;
+    }
+
+    document.getElementById("startPanel").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+
+    document.getElementById("displayName").textContent = playerName;
+
+    restartGame();
+}
+
+function restartGame() {
+
+    if (!playerName) return;
+
+    cancelAnimationFrame(animation);
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+
+    player = {
+        x: 100,
+        y: 310,
+        w: 38,
+        h: 75,
+        speed: 5,
+        attackTime: 0
+    };
+
+    zombies = [];
+
+    score = 0;
+    health = 100;
+    seconds = 30;
+    damageCooldown = 0;
+    running = true;
+
+    updateStats();
+
+    document.getElementById("gameMessage").textContent = "";
+
+    spawnZombie();
+
+    spawnTimer = setInterval(() => {
+        if (running) spawnZombie();
+    }, 950);
+
+    clockTimer = setInterval(() => {
+
+        if (!running) return;
+
+        seconds--;
+
+        updateStats();
+
+        if (seconds <= 0) {
+            seconds = 0;
+            winGame();
+        }
+
+    }, 1000);
+
+    gameLoop();
+}
+
+function spawnZombie() {
+
+    if (!running) return;
+
+    zombies.push({
+        x: canvas.width + 30,
+        y: 310,
+        w: 38,
+        h: 75,
+        speed: 2.5 + Math.random() * 1.5 + (30-seconds)*0.045,
+        alive: true
+    });
+}
+
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("health").textContent = Math.max(0,Math.ceil(health));
+    document.getElementById("time").textContent = seconds;
+}
+
+function setKey(key, value) {
+    keys[key] = value;
+}
+
+document.addEventListener("keydown", e => {
+
+    if (e.code === "Space") {
+        e.preventDefault();
+
+        if (running) attack();
+    }
+
+    keys[e.key.toLowerCase()] = true;
+});
+
+document.addEventListener("keyup", e => {
+    keys[e.key.toLowerCase()] = false;
+});
+
+window.addEventListener("blur", () => {
+    Object.keys(keys).forEach(k => keys[k] = false);
+});
+
+function setupTouchButton(id,key) {
+
+    const btn = document.getElementById(id);
+
+    btn.addEventListener("pointerdown", e => {
+        e.preventDefault();
+
+        if (running) {
+            setKey(key,true);
+            btn.setPointerCapture(e.pointerId);
+        }
+    });
+
+    function release(e) {
+        setKey(key,false);
+    }
+
+    btn.addEventListener("pointerup",release);
+    btn.addEventListener("pointercancel",release);
+    btn.addEventListener("lostpointercapture",release);
+}
+
+setupTouchButton("leftBtn","left");
+setupTouchButton("rightBtn","right");
+
+document.getElementById("attackBtn").addEventListener("pointerdown",e => {
+    e.preventDefault();
+    if (running) attack();
+});
+
+function attack() {
+
+    if (!running || player.attackTime > 0) return;
+
+    player.attackTime = 20;
+
+    zombies.forEach(z => {
+
+        if (
+            z.alive &&
+            z.x < player.x + 115 &&
+            z.x + z.w > player.x - 10
+        ) {
+
+            z.alive = false;
+            score += 25;
+        }
+
+    });
+
+    updateStats();
+}
+
+function drawBackground() {
+
+    ctx.fillStyle = "#15191a";
+    ctx.fillRect(0,0,850,430);
+
+    // Moon
+    ctx.fillStyle = "#aaa";
+    ctx.beginPath();
+    ctx.arc(690,70,32,0,Math.PI*2);
+    ctx.fill();
+
+    // Buildings
+    for (let i=0; i<850; i+=110) {
+
+        ctx.fillStyle = "#202526";
+        ctx.fillRect(i,120,75,265);
+
+        ctx.fillStyle = "#777";
+
+        for (let j=0;j<4;j++) {
+            ctx.fillRect(i+12+j%2*25,145+j*38,9,12);
+        }
+    }
+
+    // Ground
+    ctx.fillStyle = "#303030";
+    ctx.fillRect(0,385,850,45);
+
+    ctx.strokeStyle = "#555";
+    ctx.beginPath();
+    ctx.moveTo(0,385);
+    ctx.lineTo(850,385);
+    ctx.stroke();
+}
+
+function drawPlayer() {
+
+    // Legs
+    ctx.fillStyle = "#263f69";
+    ctx.fillRect(player.x+7,345,10,40);
+    ctx.fillRect(player.x+23,345,10,40);
+
+    // Body
+    ctx.fillStyle = "#276d54";
+    ctx.fillRect(player.x+5,295,30,53);
+
+    // Head
+    ctx.fillStyle = "#e1ad83";
+    ctx.beginPath();
+    ctx.arc(player.x+20,282,17,0,Math.PI*2);
+    ctx.fill();
+
+    // Hair
+    ctx.fillStyle = "#25201c";
+    ctx.fillRect(player.x+6,264,28,8);
+
+    // Arm
+    ctx.fillStyle = "#e1ad83";
+
+    if (player.attackTime > 0) {
+
+        ctx.fillRect(player.x+30,310,50,10);
+
+        ctx.fillStyle = "#aaa";
+        ctx.fillRect(player.x+76,306,27,5);
 
     } else {
 
-        message.textContent = "✕ ACCESS DENIED";
-        message.className = "error";
-
-        setTimeout(() => {
-            window.location.href = WRONG_WEBSITE;
-        }, 1200);
-
+        ctx.fillRect(player.x+30,310,18,9);
     }
 }
 
-// ENTER KEY SUPPORT
+function drawZombie(z) {
 
-document.getElementById("password").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        checkPassword();
+    // Legs
+    ctx.fillStyle = "#568b48";
+    ctx.fillRect(z.x+5,345,10,40);
+    ctx.fillRect(z.x+24,345,10,40);
+
+    // Body
+    ctx.fillStyle = "#52664a";
+    ctx.fillRect(z.x+4,300,32,48);
+
+    // Head
+    ctx.fillStyle = "#8ca66b";
+    ctx.beginPath();
+    ctx.arc(z.x+20,284,17,0,Math.PI*2);
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = "#ff2020";
+    ctx.fillRect(z.x+9,280,5,4);
+    ctx.fillRect(z.x+25,280,5,4);
+
+    // Arms
+    ctx.fillStyle = "#8ca66b";
+    ctx.fillRect(z.x-8,310,18,9);
+    ctx.fillRect(z.x+30,310,18,9);
+}
+
+function gameLoop() {
+
+    if (!running) return;
+
+    ctx.clearRect(0,0,850,430);
+
+    drawBackground();
+
+    // Movement
+    if (keys["a"] || keys["arrowleft"] || keys["left"]) {
+        player.x -= player.speed;
     }
-});
+
+    if (keys["d"] || keys["arrowright"] || keys["right"]) {
+        player.x += player.speed;
+    }
+
+    player.x = Math.max(0,Math.min(740,player.x));
+
+    if (player.attackTime > 0) {
+        player.attackTime--;
+    }
+
+    if (damageCooldown > 0) {
+        damageCooldown--;
+    }
+
+    zombies.forEach(z => {
+
+        if (!z.alive) return;
+
+        z.x -= z.speed;
+
+        // Collision
+        if (
+            z.x < player.x+38 &&
+            z.x+z.w > player.x &&
+            damageCooldown <= 0
+        ) {
+
+            health -= 12;
+            damageCooldown = 35;
+
+            z.x += 20;
+
+            updateStats();
+
+            if (health <= 0) {
+                endGame();
+                return;
+            }
+        }
+
+        drawZombie(z);
+    });
+
+    zombies = zombies.filter(z => z.alive && z.x > -100);
+
+    drawPlayer();
+
+    animation = requestAnimationFrame(gameLoop);
+}
+
+function stopGame() {
+
+    running = false;
+
+    cancelAnimationFrame(animation);
+
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+}
+
+function endGame() {
+
+    if (!running) return;
+
+    stopGame();
+
+    saveScore(false);
+
+    document.getElementById("gameMessage").innerHTML =
+        "💀 GAME OVER!<br>" +
+        "FINAL SCORE: " + score +
+        "<br>YOU SURVIVED " + (30-seconds) + " SECONDS";
+
+    renderLeaderboard();
+}
+
+function winGame() {
+
+    if (!running) return;
+
+    stopGame();
+
+    score += 500;
+
+    updateStats();
+
+    saveScore(true);
+
+    document.getElementById("gameMessage").innerHTML =
+        '<div class="winner">🏆 ZOMBIE SLAYER 🏆</div>' +
+        '<br>YOU BEAT THE GAME!' +
+        '<br>30 SECONDS SURVIVED!' +
+        '<br>FINAL SCORE: ' + score +
+        '<br>YOUR TITLE: ZOMBIE SLAYER';
+
+    renderLeaderboard();
+}
+
+function saveScore(completed) {
+
+    let scores = JSON.parse(localStorage.getItem("zombieScores")) || [];
+
+    scores.push({
+        name: playerName,
+        score: score,
+        completed: completed,
+        date: new Date().toLocaleDateString()
+    });
+
+    scores.sort((a,b) => b.score-a.score);
+
+    scores = scores.slice(0,10);
+
+    localStorage.setItem("zombieScores",JSON.stringify(scores));
+}
+
+function renderLeaderboard() {
+
+    let scores = JSON.parse(localStorage.getItem("zombieScores")) || [];
+
+    const tbody = document.getElementById("leaderboard");
+
+    tbody.innerHTML = "";
+
+    if (scores.length === 0) {
+
+        tbody.innerHTML =
+        "<tr><td colspan='4'>No players yet. Be the first!</td></tr>";
+
+        return;
+    }
+
+    scores.forEach((item,index) => {
+
+        let tr = document.createElement("tr");
+
+        let rank = document.createElement("td");
+        rank.textContent = "#" + (index+1);
+
+        let name = document.createElement("td");
+        name.textContent = item.name;
+
+        let points = document.createElement("td");
+        points.textContent = item.score;
+
+        let title = document.createElement("td");
+        title.textContent = item.completed ? "🏆 ZOMBIE SLAYER" : "SURVIVOR";
+
+        tr.append(rank,name,points,title);
+
+        tbody.appendChild(tr);
+    });
+}
+
+renderLeaderboard();
 
 </script>
 
