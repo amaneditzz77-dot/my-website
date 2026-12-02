@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACCESS CONTROL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+
+    background:
+    linear-gradient(rgba(3,5,12,.65),rgba(3,5,12,.88)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjy8vHPdMV19S1iVgINetEn6n5Uo0Ts3i9MhjdiRpQMA&s=10") center/cover no-repeat fixed;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 35px;
+    text-align: center;
+
+    background: rgba(12,16,27,.83);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 22px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+    0 20px 70px rgba(0,0,0,.6),
+    0 0 35px rgba(0,170,255,.12);
+
+    animation: appear .8s ease;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    border-radius: 20px;
+
+    background: linear-gradient(135deg,#087cff,#00d4ff);
+    box-shadow: 0 0 30px rgba(0,170,255,.5);
+}
+
+h1 {
+    margin-top: 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(23px,5vw,30px);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #9ba9bd;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.label {
+    display: block;
+    text-align: left;
+    margin: 30px 0 10px;
+    font-size: 12px;
+    color: #c7d7ed;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.password-box {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 17px 55px 17px 17px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(120,180,255,.35);
+    border-radius: 11px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #00bfff;
+    box-shadow: 0 0 18px rgba(0,191,255,.2);
+}
+
+input::placeholder {
+    color: #66758c;
+}
+
+.toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #8faac8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.verify-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 17px;
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(100deg,#087cff,#00c8ff);
+    color: white;
+
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .3s;
+
+    box-shadow: 0 8px 25px rgba(0,140,255,.25);
+}
+
+.verify-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0,170,255,.5);
+}
+
+.verify-btn:active {
+    transform: scale(.97);
+}
+
+#message {
+    min-height: 25px;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.success {
+    color: #00ffad;
+    animation: pop .4s ease;
+}
+
+.error {
+    color: #ff4d6d;
+    animation: shake .4s ease;
+}
+
+.loader {
+    display: none;
+    width: 25px;
+    height: 25px;
+    border: 3px solid #555;
+    border-top-color: #00c8ff;
+    border-radius: 50%;
+    margin: 15px auto 0;
+    animation: spin .7s linear infinite;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #59677c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pop {
+    50% { transform: scale(1.1); }
+}
+
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+@media(max-width:480px) {
+    body {
+        padding: 15px;
+        background-attachment: scroll;
+    }
+
+    .container {
+        padding: 32px 22px;
+        border-radius: 18px;
+    }
+
+    .logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    input {
+        padding: 15px 50px 15px 13px;
+    }
+
+    .verify-btn {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">🔒🔑</div>
+
+    <h1>TALA CHECKER</h1>
+
+    <p class="subtitle">
+        AMAN ER GORIB BONDHURA ONLY 🗿<br>
+        AMAN JEII PASS TA BOLECHE SETAII DE NOII TOH CASE HOYE JBE 💀
+    </p>
+
+    <label class="label" for="password">PASSWORD </label>
+
+    <div class="password-box">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="PASS TA BOLO SONA"
+            autocomplete="current-password"
+        >
+
+        <span class="toggle" onclick="togglePassword()" id="toggle">
+            SHOW
+        </span>
+
+    </div>
+
+    <button class="verify-btn" id="verifyBtn" onclick="checkPassword()">
+        VERIFY ACCESS →
+    </button>
+
+    <div class="loader" id="loader"></div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <div class="footer">
+        SECURE ACCESS SYSTEM • 2026
+    </div>
+
+</div>
+
+<script>
+
+// ===============================
+// CHANGE YOUR SETTINGS HERE
+// ===============================
+
+const CORRECT_PASSWORD = "6767";
+
+const CORRECT_WEBSITE = "game.html";
+
+const WRONG_WEBSITE = "https://www.desiboobs.club/";
+
+// ===============================
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("toggle");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        toggle.textContent = "SHOW";
+    }
+}
+
+function checkPassword() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+    const loader = document.getElementById("loader");
+    const button = document.getElementById("verifyBtn");
+
+    if (enteredPassword === "") {
+        message.textContent = "⚠ PLEASE ENTER YOUR PASSWORD";
+        message.className = "error";
+        return;
+    }
+
+    button.disabled = true;
+    loader.style.display = "block";
+
+    if (enteredPassword === CORRECT_PASSWORD) {
+
+        message.textContent = "✓ ACCESS GRANTED";
+        message.className = "success";
+
+        setTimeout(() => {
+            window.location.href = CORRECT_WEBSITE;
+        }, 1200);
+
+    } else {
+
+        message.textContent = "✕ ACCESS DENIED";
+        message.className = "error";
+
+        setTimeout(() => {
+            window.location.href = WRONG_WEBSITE;
+        }, 1200);
+
+    }
+}
+
+// ENTER KEY SUPPORT
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        checkPassword();
+    }
+});
+
+</script>
+
+</body>
+</html>
